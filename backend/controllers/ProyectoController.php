@@ -311,9 +311,9 @@ class ProyectoController extends Controller
                 return $this->redirect(['view', 'id' => $model->id]);
             }
 
-            $plantilla = $plantillas->obtener((int) $peticion->post('idPlantilla'));
+            $plantilla = $plantillas->obtenerActiva((int) $peticion->post('idPlantilla'));
 
-            if ($plantilla === null || !$plantilla->activo) {
+            if ($plantilla === null) {
                 Yii::$app->session->setFlash('error', 'Seleccione una plantilla activa.');
 
                 return $this->redirect(['plantilla', 'id' => $model->id]);
@@ -326,10 +326,8 @@ class ProyectoController extends Controller
             return $this->redirect(['/lista-items/index', 'id' => $model->id]);
         }
 
-        // Las plantillas del tipo de este proyecto van primero.
-        $filas = $plantillas->listar(true);
-        $esDelTipo = static fn ($fila) => $model->idTipoProyecto !== null && (int) $fila['plantilla']->idTipoProyecto === (int) $model->idTipoProyecto;
-        usort($filas, static fn ($a, $b) => $esDelTipo($b) <=> $esDelTipo($a));
+        // Las plantillas del tipo de este proyecto van primero (PlantillaService::listar()).
+        $filas = $plantillas->listar(true, $model->idTipoProyecto === null ? null : (int) $model->idTipoProyecto);
 
         return $this->render('plantilla', [
             'model' => $model,

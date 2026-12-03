@@ -34,15 +34,23 @@ class PlantillaService
      * cuantos proyectos se uso como plantilla de origen (2026-11-24: antes
      * ese conteo solo se calculaba al intentar eliminar, en eliminar()).
      *
+     * Con $idTipoProyecto, las plantillas de ese tipo van primero (orden
+     * para "Cargar plantilla": las del tipo del proyecto se ofrecen antes).
+     *
      * @return array<int, array{plantilla: Plantilla, totalItems: int, grupos: array<string, PlantillaItem[]>, usadaEn: int}>
      */
-    public function listar(bool $soloActivas = false): array
+    public function listar(bool $soloActivas = false, ?int $idTipoProyecto = null): array
     {
         $plantillas = Plantilla::find()
             ->andFilterWhere(['activo' => $soloActivas ? true : null])
             ->with(['tipoProyecto', 'items.subcatalogoItem', 'items.categoria', 'categorias'])
             ->orderBy(['nombre' => SORT_ASC])
             ->all();
+
+        if ($idTipoProyecto !== null) {
+            $esDelTipo = static fn (Plantilla $plantilla): bool => $plantilla->idTipoProyecto !== null && (int) $plantilla->idTipoProyecto === $idTipoProyecto;
+            usort($plantillas, static fn (Plantilla $a, Plantilla $b) => $esDelTipo($b) <=> $esDelTipo($a));
+        }
 
         $usos = $this->conteoDeUso();
 
@@ -74,6 +82,17 @@ class PlantillaService
     public function obtener(int $id): ?Plantilla
     {
         return Plantilla::findOne($id);
+    }
+
+    /**
+     * La plantilla, solo si existe y esta activa (REGLA DE NEGOCIO: "Cargar
+     * plantilla" en un proyecto solo ofrece y acepta plantillas activas).
+     */
+    public function obtenerActiva(int $id): ?Plantilla
+    {
+        $plantilla = $this->obtener($id);
+
+        return $plantilla !== null && $plantilla->activo ? $plantilla : null;
     }
 
     /**

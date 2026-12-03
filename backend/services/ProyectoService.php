@@ -380,7 +380,7 @@ class ProyectoService
         // Una fase siguiente lleva los datos del proyecto tal como estan en la anterior;
         // una fase 1 con otra fase aprobada, los que ya tenia. Lo que llegue del
         // formulario para ellos no cuenta (los campos van deshabilitados).
-        $anteriorDatos = $proyecto->idProyectoAnterior === null ? null : Proyecto::findOne((int) $proyecto->idProyectoAnterior);
+        $anteriorDatos = $proyecto->idProyectoAnterior === null ? null : $proyecto->proyectoAnterior;
         if ($anteriorDatos !== null) {
             $this->copiarDatosComunes($anteriorDatos, $proyecto);
         } elseif ($this->datosComunesFijos($proyecto)) {
@@ -614,7 +614,7 @@ class ProyectoService
     private function participantesConservados(Proyecto $proyecto): array
     {
         $conservados = $proyecto->isNewRecord ? [] : $proyecto->participantes;
-        $anterior = $proyecto->idProyectoAnterior === null ? null : Proyecto::findOne((int) $proyecto->idProyectoAnterior);
+        $anterior = $proyecto->idProyectoAnterior === null ? null : $proyecto->proyectoAnterior;
 
         return $anterior === null ? $conservados : array_merge($conservados, $anterior->participantes);
     }
@@ -667,7 +667,7 @@ class ProyectoService
      */
     private function asignarNumero(Proyecto $proyecto, CodificacionService $codificacion): void
     {
-        $anterior = $proyecto->idProyectoAnterior === null ? null : Proyecto::findOne((int) $proyecto->idProyectoAnterior);
+        $anterior = $proyecto->idProyectoAnterior === null ? null : $proyecto->proyectoAnterior;
 
         $proyecto->numeroProyecto = $anterior->numeroProyecto ?? $codificacion->tomar(CorrelativoDocumento::TIPO_NUMERO_PROYECTO);
     }
