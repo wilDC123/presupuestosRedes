@@ -2,7 +2,8 @@
 
 | Documento | Para qué |
 |---|---|
-| `../CLAUDE.md` | Punto de partida: qué es el sistema, stack, estructura, comandos y reglas esenciales |
+| `../CLAUDE.md` | Punto de partida para el asistente de IA: qué es el sistema, stack, estructura, comandos y reglas esenciales |
+| `documentacion-tecnica-dtic.md` | Punto de partida para una persona: lo mismo que `CLAUDE.md`, pensado para quien mantenga el sistema en la DTIC |
 | `reglas/` | **Cómo funciona hoy** cada parte (reglas vigentes, con las clases y métodos donde viven) |
 | `glosario.md` | Nombres de pantalla ↔ código ↔ tabla que no coinciden |
 | `pendientes.md` | Lo que falta decidir o hacer (Ing. de DTIC, DTIC, tutor, mejoras) |
