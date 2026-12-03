@@ -34,16 +34,10 @@ class CodificacionController extends Controller
             return $this->redirect(['index']);
         }
 
-        // "015" o "026/26": sin proceso, porque depende de cada proyecto.
-        $ultimos = [];
-        foreach (array_keys($correlativos) as $tipo) {
-            $ultimo = $this->service->ultimoUsado($tipo);
-            $ultimos[$tipo] = $ultimo === null ? null : $this->service->numeroTexto($tipo, $ultimo);
-        }
-
         return $this->render('index', [
             'correlativos' => $correlativos,
-            'ultimos' => $ultimos,
+            // "015" o "026/26": sin proceso, porque depende de cada proyecto.
+            'ultimos' => $this->service->ultimosUsadosTexto($correlativos),
         ]);
     }
 }

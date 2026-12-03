@@ -242,7 +242,7 @@ class PlantillaService
      * @param mixed $enviados
      * @return int[]
      */
-    private function idsCategoriaValidos($enviados): array
+    public function idsCategoriaValidos($enviados): array
     {
         $ids = array_filter((array) $enviados, static fn ($id) => is_string($id) && ctype_digit($id));
 

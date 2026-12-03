@@ -158,6 +158,26 @@ class CodificacionService
     }
 
     /**
+     * El ultimo numero usado de cada tipo, ya como texto ("015"), para la
+     * pantalla de codificacion ("el último usado fue..."). Null el que
+     * todavia no tiene ninguno.
+     *
+     * @param CorrelativoDocumento[] $correlativos los de correlativos()
+     * @return array<string, string|null>
+     */
+    public function ultimosUsadosTexto(array $correlativos): array
+    {
+        $ultimos = [];
+
+        foreach (array_keys($correlativos) as $tipo) {
+            $ultimo = $this->ultimoUsado($tipo);
+            $ultimos[$tipo] = $ultimo === null ? null : $this->numeroTexto($tipo, $ultimo);
+        }
+
+        return $ultimos;
+    }
+
+    /**
      * Para los mensajes: "el próximo será el RD-GR-ET-045", con el
      * proceso del proyecto (PI si no se dice).
      */

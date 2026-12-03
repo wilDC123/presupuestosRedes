@@ -259,18 +259,12 @@ class ElaborarPresupuestoController extends Controller
         $formato = Yii::$app->formatter;
         $tabla = $this->service->tabla($presupuesto);
         $subtotales = [];
-        $fila = null;
 
         foreach ($tabla['grupos'] as $idCategoria => $grupo) {
             $subtotales[$idCategoria] = $formato->asDecimal($grupo['subtotal'], 2);
-
-            foreach ($grupo['filas'] as $f) {
-                if ((int) $f['item']->id === $idProyectoItem) {
-                    $fila = $f;
-                }
-            }
         }
 
+        $fila = $this->service->filaDe($tabla, $idProyectoItem);
         $linea = $fila['linea'] ?? null;
         $control = $this->service->control($presupuesto);
 

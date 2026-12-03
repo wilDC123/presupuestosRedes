@@ -232,6 +232,27 @@ class ElaborarPresupuestoService
     }
 
     /**
+     * La fila de un item dentro de $tabla (la que arma tabla()), o null si ya
+     * no esta (se quito de la lista). Para "refrescar" la pantalla despues de
+     * guardar un precio, sin tener que repetir el recorrido de la tabla.
+     *
+     * @param array{grupos: array<int, array{filas: array<int, array{item: ProyectoItem, celdas: array<int, CotizacionDetalle>, menor: int|null, linea: PresupuestoDetalle|null, sigma: float|null}>}>} $tabla
+     * @return array{item: ProyectoItem, celdas: array<int, CotizacionDetalle>, menor: int|null, linea: PresupuestoDetalle|null, sigma: float|null}|null
+     */
+    public function filaDe(array $tabla, int $idProyectoItem): ?array
+    {
+        foreach ($tabla['grupos'] as $grupo) {
+            foreach ($grupo['filas'] as $fila) {
+                if ((int) $fila['item']->id === $idProyectoItem) {
+                    return $fila;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Elige el precio de un item:
      *   $opcion  idCotizacionDetalle de una cotizacion de ESTA fila, o
      *            self::DIRECTO (precio escrito sin cotizacion)

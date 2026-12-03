@@ -98,7 +98,7 @@ class PlantillaController extends Controller
         // En GET se muestra lo guardado; si el POST fallo, lo que se envio.
         if ($peticion->isPost) {
             $items = $itemsEnviados;
-            $idsCategoria = array_map('intval', array_filter((array) $peticion->post('categorias', []), 'is_string'));
+            $idsCategoria = $this->service->idsCategoriaValidos($peticion->post('categorias', []));
         } else {
             $items = $model->isNewRecord ? [] : $model->items;
             $idsCategoria = $model->isNewRecord ? [] : $this->service->idsCategoria($model);
