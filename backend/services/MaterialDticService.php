@@ -6,7 +6,6 @@ namespace backend\services;
 
 use backend\models\Proyecto;
 use backend\models\ProyectoMaterialDtic;
-use backend\models\SubcatalogoItem;
 
 /**
  * Capa de Servicio de "Otros materiales y equipamiento que proveerá la
@@ -55,7 +54,7 @@ class MaterialDticService
             $material->setAttributes($datos);
 
             if (ctype_digit((string) $material->idSubcatalogo)) {
-                $item = SubcatalogoItem::findOne((int) $material->idSubcatalogo);
+                $item = $material->subcatalogoItem;
 
                 if ($item !== null) {
                     $material->descripcion = $material->descripcion ?: $item->descripcion;

@@ -7,7 +7,6 @@ namespace backend\services;
 use backend\components\PresupuestoPdfGenerator;
 use backend\models\Categoria;
 use backend\models\ConfiguracionPresupuesto;
-use backend\models\CotizacionDetalle;
 use backend\models\HistorialProyecto;
 use backend\models\Presupuesto;
 use backend\models\PresupuestoDetalle;
@@ -491,7 +490,7 @@ class PresupuestoService
             return;
         }
 
-        $cotizacionDetalle = CotizacionDetalle::findOne($linea->idCotizacionDetalle);
+        $cotizacionDetalle = $linea->cotizacionDetalle;
 
         if ($cotizacionDetalle === null) {
             return;

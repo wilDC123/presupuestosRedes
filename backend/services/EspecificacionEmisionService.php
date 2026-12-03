@@ -84,7 +84,7 @@ class EspecificacionEmisionService
      */
     public function emitir(ProyectoItem $item, ?string $usuario, array $condiciones = [], ?EspecificacionEmision $corrige = null): EspecificacionEmision
     {
-        $especificacion = $item->idEspecificacion !== null ? Especificacion::findOne($item->idEspecificacion) : null;
+        $especificacion = $item->idEspecificacion !== null ? $item->especificacion : null;
         $motivo = $this->motivoParaNoEmitir($especificacion);
 
         if ($motivo !== null) {

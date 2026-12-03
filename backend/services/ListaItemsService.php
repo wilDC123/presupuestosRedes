@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace backend\services;
 
-use backend\models\Especificacion;
 use backend\models\EspecificacionEmision;
 use backend\models\HistorialProyecto;
 use backend\models\OrdenCambio;
@@ -253,7 +252,7 @@ class ListaItemsService
                 // Se revisa ANTES de guardar, para mostrar el error sin haber
                 // tocado nada (ej. la ficha no tiene contenido).
                 if ($item->idEspecificacion !== null) {
-                    $motivo = $emisiones->motivoParaNoEmitir(Especificacion::findOne($item->idEspecificacion));
+                    $motivo = $emisiones->motivoParaNoEmitir($item->especificacion);
                     if ($motivo !== null) {
                         $errores[] = "$nombre: no se puede emitir su formulario de especificación: $motivo";
                     }
@@ -265,7 +264,7 @@ class ListaItemsService
             if ($errorEspecificacion === null && isset($cambianItem[spl_object_id($item)])
                 && !isset($cambianEspecificacion[spl_object_id($item)]) && $item->idEspecificacion !== null
                 && $item->getEmisionVigente()->exists()) {
-                $motivo = $emisiones->motivoParaNoEmitir(Especificacion::findOne($item->idEspecificacion));
+                $motivo = $emisiones->motivoParaNoEmitir($item->especificacion);
                 if ($motivo !== null) {
                     $errores[] = "$nombre: no se puede reemitir su formulario de especificación: $motivo";
                 }
@@ -283,7 +282,7 @@ class ListaItemsService
                 $vigente = $item->isNewRecord ? null : $item->getEmisionVigente()->one();
                 if ($vigente !== null && trim((string) $vigente->lugarEntrega) !== $item->lugarEntregaPedido) {
                     $cambianLugar[spl_object_id($item)] = (string) $vigente->lugarEntrega;
-                    $motivo = $emisiones->motivoParaNoEmitir(Especificacion::findOne($item->idEspecificacion));
+                    $motivo = $emisiones->motivoParaNoEmitir($item->especificacion);
                     if ($motivo !== null) {
                         $errores[] = "$nombre: no se puede reemitir su formulario de especificación con el lugar nuevo: $motivo";
                     }
